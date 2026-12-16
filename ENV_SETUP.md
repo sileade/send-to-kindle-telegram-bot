@@ -55,7 +55,7 @@ docker compose logs sendtokindle --tail 20
 
 **Пример:**
 ```bash
-UBOT_TELEGRAM_TOKEN=8283610744:AAHD5Ml9rAiuz3FcCbBrDqRYTlciLuVk4ws
+UBOT_TELEGRAM_TOKEN=123456789:AAExampleTokenFromBotFather_xxxxxxxxxxx
 ```
 
 **⚠️ ВАЖНО:** Это твой секретный ключ! Никому не давай!
@@ -75,7 +75,7 @@ UBOT_TELEGRAM_TOKEN=8283610744:AAHD5Ml9rAiuz3FcCbBrDqRYTlciLuVk4ws
 
 **Пример:**
 ```bash
-UBOT_EMAIL_FROM=book@nodkeys.com
+UBOT_EMAIL_FROM=books@example.com
 ```
 
 **⚠️ ВАЖНО:** Этот email ДОЛЖЕН быть добавлен в Amazon белый лист!
@@ -122,7 +122,7 @@ UBOT_EMAIL_FROM=book@nodkeys.com
 
 **Пример:**
 ```bash
-UBOT_PASSWORD=pegboz-sibkus-4cYsjy
+UBOT_PASSWORD=xxxx-xxxx-xxxx-xxxx
 ```
 
 ---
@@ -177,7 +177,7 @@ UBOT_SMTP_PORT=587
 #### Вариант А: ОДНО устройство
 
 ```bash
-UBOT_EMAIL_TO=vera_muhamedova_abyH2D@kindle.com
+UBOT_EMAIL_TO=your_name_abc123@kindle.com
 ```
 
 **Как найти свой Kindle email?**
@@ -189,7 +189,7 @@ UBOT_EMAIL_TO=vera_muhamedova_abyH2D@kindle.com
 #### Вариант Б: НЕСКОЛЬКО устройств (НОВОЕ!)
 
 ```bash
-UBOT_KINDLE_DEVICES=Kindle1:vera_muhamedova_abyH2D@kindle.com
+UBOT_KINDLE_DEVICES=Kindle1:your_name_abc123@kindle.com
 ```
 
 **Формат:**
@@ -238,14 +238,14 @@ UBOT_SMTP_INSECURE=false
 
 ```bash
 # Telegram BOT Configuration
-UBOT_TELEGRAM_TOKEN=8283610744:AAHD5Ml9rAiuz3FcCbBrDqRYTlciLuVk4ws
+UBOT_TELEGRAM_TOKEN=123456789:AAExampleTokenFromBotFather_xxxxxxxxxxx
 
 # Email Configuration (sender)
-UBOT_EMAIL_FROM=book@nodkeys.com
-UBOT_PASSWORD=pegboz-sibkus-4cYsjy
+UBOT_EMAIL_FROM=books@example.com
+UBOT_PASSWORD=xxxx-xxxx-xxxx-xxxx
 
 # Kindle Email Configuration - Single Device
-UBOT_EMAIL_TO=vera_muhamedova_abyH2D@kindle.com
+UBOT_EMAIL_TO=your_name_abc123@kindle.com
 
 # SMTP Configuration
 UBOT_SMTP_HOST=mail.nodkeys.com
@@ -257,14 +257,14 @@ UBOT_SMTP_INSECURE=true
 
 ```bash
 # Telegram BOT Configuration
-UBOT_TELEGRAM_TOKEN=8283610744:AAHD5Ml9rAiuz3FcCbBrDqRYTlciLuVk4ws
+UBOT_TELEGRAM_TOKEN=123456789:AAExampleTokenFromBotFather_xxxxxxxxxxx
 
 # Email Configuration (sender)
-UBOT_EMAIL_FROM=book@nodkeys.com
-UBOT_PASSWORD=pegboz-sibkus-4cYsjy
+UBOT_EMAIL_FROM=books@example.com
+UBOT_PASSWORD=xxxx-xxxx-xxxx-xxxx
 
 # Kindle Email Configuration - Multiple Devices
-UBOT_KINDLE_DEVICES=Kindle1:vera_muhamedova_abyH2D@kindle.com|Kindle2:email2@kindle.com
+UBOT_KINDLE_DEVICES=Kindle1:your_name_abc123@kindle.com|Kindle2:email2@kindle.com
 
 # SMTP Configuration
 UBOT_SMTP_HOST=mail.nodkeys.com
@@ -281,10 +281,10 @@ UBOT_SMTP_INSECURE=true
 **НЕПРАВИЛЬНО:**
 ```bash
 # Комментарий в середине строки (Java-style)
-UBOT_EMAIL_FROM=book@nodkeys.com  # Это email
+UBOT_EMAIL_FROM=books@example.com  # Это email
 
 # Пробелы вокруг = (Python-style)
-UBOT_PASSWORD = pegboz-sibkus-4cYsjy
+UBOT_PASSWORD = xxxx-xxxx-xxxx-xxxx
 
 # URL с особыми символами без кавычек
 UBOT_SMTP_HOST=mail.nodkeys.com?ssl=true
@@ -296,10 +296,10 @@ UBOT_SMTP_HOST=mail.nodkeys.com?ssl=true
 **ПРАВИЛЬНО:**
 ```bash
 # Комментарий на отдельной строке
-UBOT_EMAIL_FROM=book@nodkeys.com
+UBOT_EMAIL_FROM=books@example.com
 
 # Без пробелов вокруг =
-UBOT_PASSWORD=pegboz-sibkus-4cYsjy
+UBOT_PASSWORD=xxxx-xxxx-xxxx-xxxx
 
 # Простые значения без спецсимволов
 UBOT_SMTP_HOST=mail.nodkeys.com
@@ -315,10 +315,10 @@ UBOT_SMTP_HOST=mail.nodkeys.com
 **Решение:** Убедись что хотя бы один из них есть:
 ```bash
 # Вариант 1: UBOT_EMAIL_TO
-UBOT_EMAIL_TO=vera_muhamedova_abyH2D@kindle.com
+UBOT_EMAIL_TO=your_name_abc123@kindle.com
 
 # Вариант 2: UBOT_KINDLE_DEVICES
-UBOT_KINDLE_DEVICES=Kindle1:vera_muhamedova_abyH2D@kindle.com
+UBOT_KINDLE_DEVICES=Kindle1:your_name_abc123@kindle.com
 ```
 
 ### ❌ Ошибка: "Authentication failed"
@@ -385,12 +385,12 @@ grep "^UBOT_" ~/send-to-kindle-telegram-bot/.env
 
 **Должно быть:**
 ```
-UBOT_TELEGRAM_TOKEN=8283610744:AAHD5Ml9rAiuz3FcCbBrDqRYTlciLuVk4ws
-UBOT_EMAIL_FROM=book@nodkeys.com
-UBOT_PASSWORD=pegboz-sibkus-4cYsjy
+UBOT_TELEGRAM_TOKEN=123456789:AAExampleTokenFromBotFather_xxxxxxxxxxx
+UBOT_EMAIL_FROM=books@example.com
+UBOT_PASSWORD=xxxx-xxxx-xxxx-xxxx
 UBOT_SMTP_HOST=mail.nodkeys.com
 UBOT_SMTP_PORT=587
-UBOT_EMAIL_TO=vera_muhamedova_abyH2D@kindle.com
+UBOT_EMAIL_TO=your_name_abc123@kindle.com
 ```
 
 ### 3️⃣ Проверить что нет пустых значений
