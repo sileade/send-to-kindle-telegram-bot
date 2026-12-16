@@ -354,3 +354,38 @@ Ensure your `.env` file has no syntax errors:
 - [ ] Is your `UBOT_EMAIL_TO` address correct?
 - [ ] Are your `UBOT_SMTP_HOST` and `UBOT_SMTP_PORT` correct?
 - [ ] Have you checked your `.env` file for syntax errors?
+
+<!-- audit-2026-12-16:start -->
+## 🔎 Состояние репозитория (аудит 16.12.2026)
+
+| Параметр | Значение |
+|---|---|
+| Статус | Форк `michaelfmnk/send-to-kindle-telegram-bot` (Go, telebot v2 + calibre), доработан под несколько Kindle-устройств; репозиторий **публичный** |
+| Стек | Go (4) |
+| Объём | 19 файлов, ~951 строк кода |
+| CI | Workflows: `.github/workflows/go.yml`, `.github/workflows/docker-image.yml` |
+
+### Исправлено в рамках ревью
+
+- **`ENV_SETUP.md`: удалены реальные секреты** — токен Telegram-бота (4 места), пароль приложения почтового ящика отправителя и реальный адрес Kindle конкретного человека; заменены на примеры.
+- Из репозитория удалён закоммиченный бинарник `send-to-kindle-telegram-bot` (ELF x86-64, 7,5 МБ); он и `.env` добавлены в `.gitignore`.
+
+### Известные проблемы и рекомендации
+
+- **Обязательно**: отозвать токен бота в @BotFather и сменить пароль приложения почты (Google/хостинг) — значения остаются в истории git публичного репозитория.
+- Зависимости устарели: `gopkg.in/tucnak/telebot.v2` v2.4.1 (проект перешёл на `gopkg.in/telebot.v3`), `scorredoira/email` 2019 года без обновлений.
+- Форк отстаёт от upstream и не помечен в описании как доработанный — стоит явно указать отличия от оригинала.
+
+### Безопасность
+
+- После мержа рассмотрите очистку истории (`git filter-repo`) или пересоздание публичного форка — удалённые из HEAD секреты видны в старых коммитах.
+
+### Переменные окружения
+
+Переменные, которые читает код (найдены автоматически; значения — в `.env`, в репозиторий не коммитить):
+
+- **UBOT**: `UBOT_EMAIL_FROM`, `UBOT_EMAIL_TO`, `UBOT_KINDLE_DEVICES`, `UBOT_PASSWORD`, `UBOT_SMTP_HOST`, `UBOT_SMTP_INSECURE`, `UBOT_SMTP_PORT`, `UBOT_TELEGRAM_TOKEN`, `UBOT_TMP_FILES_PATH`
+
+Шаблон: `.env.example` → скопируйте в `.env` и заполните.
+
+<!-- audit-2026-12-16:end -->

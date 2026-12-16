@@ -5,3 +5,6 @@
 /build/
 /dist/
 /out/
+# Compiled binary and local env
+/send-to-kindle-telegram-bot
+.env
